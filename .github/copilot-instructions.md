@@ -1,0 +1,2 @@
+- Every Python function must have a docstring.
+- Every new function must have a test.
