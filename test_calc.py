@@ -1,6 +1,6 @@
 import unittest
 
-from calc import add, subtract
+from calc import add, divide, subtract
 
 
 class TestAdd(unittest.TestCase):
@@ -21,6 +21,21 @@ class TestSubtract(unittest.TestCase):
     def test_subtract_decimals(self):
         """Test subtracting decimal values."""
         self.assertEqual(subtract(5.5, 2.25), 3.25)
+
+
+class TestDivide(unittest.TestCase):
+    def test_divide_integers(self):
+        """Test dividing integer values."""
+        self.assertEqual(divide(8, 2), 4)
+
+    def test_divide_decimals(self):
+        """Test dividing decimal values."""
+        self.assertEqual(divide(7.5, 2.5), 3)
+
+    def test_divide_by_zero(self):
+        """Test that dividing by zero raises a clear error."""
+        with self.assertRaisesRegex(ValueError, "Cannot divide by zero"):
+            divide(10, 0)
 
 
 if __name__ == "__main__":
